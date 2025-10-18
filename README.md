@@ -18,6 +18,8 @@ SecureLogix is a blockchain-anchored logging dashboard designed to provide **tam
 - Authentication: JWT
 
 💻 Installation & Setup:
+
+```bash
 # Clone the repository
 git clone https://github.com/SanayKrishna/SecureLogix.git
 
@@ -27,10 +29,10 @@ cd SecureLogix
 # Setup backend
 cd backend
 
-# Create virtual environment (optional but recommended)
+# Create virtual environment (optional)
 python -m venv venv
 
-# Activate environment:
+# Activate environment
 # Windows
 venv\Scripts\activate
 # Linux / Mac
@@ -39,38 +41,33 @@ source venv/bin/activate
 # Install backend dependencies
 pip install -r requirements.txt
 
-# Setup PostgreSQL database and configure .env file
-# Example: edit backend/.env with DB credentials and other configs
+# Setup PostgreSQL and configure .env
 
-# Run backend server
+# Run backend
 uvicorn app.main:app --reload
 
 # Setup frontend
 cd ../frontend
-
-# Install frontend dependencies
 npm install
-
-# Run frontend dev server
 npm run dev
-# The frontend should now be available at http://localhost:5173
 
 🏃‍♂️ Usage:
-1. Open the frontend in your browser
-2. Login with your credentials
-3. View logs, verify suspicious entries, and monitor tamper alerts
-4. Use the pagination controls to navigate large datasets
-5. Switch between light and dark themes using the theme toggle
+
+Open the frontend in your browser
+
+Login with your credentials
+
+View logs, verify suspicious entries, and monitor tamper alerts
+
+Use pagination controls
+
+Switch themes with the toggle
+
 
 🤝 Contribution:
-1. Fork the repository
-2. Create your feature branch
 git checkout -b feature/my-feature
-3. Commit your changes
 git commit -m "Add my feature"
-4. Push to the branch
 git push origin feature/my-feature
-5. Open a Pull Request
 
 📄 License:
 This project is licensed under the MIT License.
