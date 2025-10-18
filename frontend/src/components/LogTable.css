@@ -1,0 +1,70 @@
+.status-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.status-unverified {
+  color: var(--text-color);
+  background-color: var(--table-row-hover-bg);
+  border-color: var(--border-color);
+  cursor: pointer;
+}
+.light-theme .status-unverified {
+    color: #495057;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+.status-unverified:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.status-verifying {
+  color: #6c757d;
+  background-color: var(--table-row-hover-bg);
+}
+.status-verified {
+  color: var(--success-color);
+  background-color: rgba(25, 135, 84, 0.1);
+}
+.status-failed {
+  color: var(--danger-color);
+  background-color: var(--tampered-bg);
+}
+.status-unanchored {
+  color: #6c757d;
+  background-color: transparent;
+  font-style: italic;
+}
+
+/* --- Anomaly Highlighting --- */
+.anomalous-row {
+  background-color: var(--anomaly-bg);
+  border-left: 3px solid var(--anomaly-border);
+}
+.anomalous-row:hover {
+  background-color: var(--anomaly-hover-bg);
+}
+
+/* --- Tampered Highlighting --- */
+.tampered-row {
+  background-color: var(--tampered-bg);
+  border-left: 3px solid var(--tampered-border);
+}
+.tampered-row:hover {
+  background-color: var(--tampered-hover-bg);
+}
+
+.anomaly-icon {
+  margin-right: 8px;
+  cursor: help;
+}

@@ -1,0 +1,27 @@
+/* frontend/src/components/ThemeSwitcher.css */
+.theme-switcher {
+  background: none;
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-switcher:hover {
+  background-color: var(--table-row-hover-bg); /* Use a slightly lighter hover */
+  border-color: var(--text-color); /* Make border brighter on hover */
+}
+
+/* This is the key fix */
+.theme-switcher .icon {
+  width: 20px;
+  height: 20px;
+  /* Use 'stroke' for line-based icons, not 'fill' */
+  stroke: var(--text-color); 
+}

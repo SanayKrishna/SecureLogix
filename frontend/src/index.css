@@ -1,0 +1,211 @@
+:root {
+  --background-color: #121212;
+  --text-color: #e0e0e0;
+  --primary-color: #007bff;
+  --table-header-bg: #1e1e1e;
+  --table-row-hover-bg: #2a2a2a;
+  --border-color: #333;
+  --control-hover-bg: #2c2c2c;
+
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+
+  --anomaly-bg: rgba(255, 193, 7, 0.4);
+  --anomaly-border: #ffbf00;
+  --anomaly-hover-bg: rgba(255, 193, 7, 0.5);
+
+  --tampered-bg: rgba(220, 53, 69, 0.4);
+  --tampered-border: #e55361;
+  --tampered-hover-bg: rgba(220, 53, 69, 0.5);
+}
+
+body.light-theme {
+  --background-color: #f8f9fa;
+  --text-color: #212529;
+  --table-header-bg: #ffffff;
+  --table-row-hover-bg: #e9ecef;
+  --border-color: #dee2e6;
+  --control-hover-bg: #e9ecef;
+
+  --success-color: #198754;
+  --danger-color: #bb2d3b;
+
+  --anomaly-bg: rgba(255, 193, 7, 0.2);
+  --anomaly-border: #ffc107;
+  --anomaly-hover-bg: rgba(255, 193, 7, 0.3);
+
+  --tampered-bg: rgba(220, 53, 69, 0.2);
+  --tampered-border: #dc3545;
+  --tampered-hover-bg: rgba(220, 53, 69, 0.3);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+main {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.header-controls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #aaa;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  background-color: var(--table-header-bg);
+  color: var(--text-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-container {
+  background-color: var(--table-header-bg);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-color);
+}
+
+.form-container h2 {
+  margin-top: 0;
+}
+
+.form-container form {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-container input {
+  flex-grow: 1;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  min-width: 200px;
+}
+
+.form-container button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.log-container {
+  overflow-x: auto;
+}
+
+.log-container h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+thead tr {
+  background-color: var(--table-header-bg);
+}
+
+tbody tr:hover {
+  background-color: var(--table-row-hover-bg);
+}
+
+.hash-cell {
+  font-family: 'Courier New', Courier, monospace;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error-message {
+  color: var(--danger-color);
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--tampered-bg);
+  border-radius: 5px;
+}
+
+.success-message {
+  color: var(--success-color);
+  text-align: center;
+  padding: 1rem;
+  background-color: rgba(25, 135, 84, 0.1);
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.pagination-controls span {
+  font-weight: bold;
+}
