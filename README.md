@@ -30,9 +30,9 @@ New logs also run through three simple anomaly rules, and anything they flag sho
 
 You need Python 3.11+, Node 18+, PostgreSQL and Ganache (desktop or CLI on port 7545).
 
-**1. Database.** Create a database called `logdb`. The connection string is set in `backend/app/database.py`; change the user and password there to match your Postgres install.
+**1. Configuration.** Copy `backend/.env.example` to `backend/.env` and fill it in: the PostgreSQL `DATABASE_URL`, a random `JWT_SECRET_KEY` (32+ characters), a `LOG_API_KEY` for log writers, and a Ganache account's `GANACHE_PRIVATE_KEY`. The backend refuses to start if any of these are missing. Create the `logdb` database in PostgreSQL.
 
-**2. Chain.** Start Ganache on `http://127.0.0.1:7545` and put one of its account private keys in `backend/.env` as `GANACHE_PRIVATE_KEY`. On first start the backend deploys the contract from `contracts/abi.json` and `bytecode.json` and saves the address to `contract_address.txt`.
+**2. Chain.** Start Ganache on `http://127.0.0.1:7545` (or set `GANACHE_URL`). On first start the backend deploys the contract from `contracts/abi.json` and `bytecode.json` and saves the address to `contract_address.txt`.
 
 **3. Backend.**
 
@@ -46,7 +46,7 @@ uvicorn app.main:app --reload
 
 The API runs on http://127.0.0.1:8000, with interactive docs at `/docs`.
 
-**4. Sample data (optional).** With the backend running, `python seed_db.py` logs in through the API and creates 50 sample logs, so they all get anchored the normal way.
+**4. Sample data (optional).** Register an admin account, put its username and password in `.env` as `SEED_USERNAME` and `SEED_PASSWORD`, then run `python seed_db.py` with the backend up. It logs in through the API and creates 50 sample logs, so they all get anchored the normal way.
 
 **5. Frontend.**
 
@@ -72,9 +72,8 @@ Open http://localhost:5173, register, log in, and use the verify button on any r
 
 ## Limitations
 
-This is a local demo, and a few shortcuts would have to change before it went anywhere near production:
+This is a local demo:
 
-- The JWT signing key, the API key and the database password are hardcoded in `app/security.py`, `app/blockchain.py` and `app/database.py`. They should come from environment variables.
 - Ganache is a throwaway local chain. Anchoring only means something on a chain the log writer cannot rewrite.
 - The anomaly rules are simple heuristics with fixed thresholds, and only the first rule that fires is recorded.
-- `backend/requirements.txt` is a full environment freeze (UTF-16 encoded) and includes many packages the app does not use.
+- `bcrypt` is pinned to 4.0.1 because `passlib` 1.7.4 fails on bcrypt 5.

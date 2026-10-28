@@ -1,15 +1,22 @@
 # backend/app/security.py
 
+import os
 from datetime import datetime, timedelta
 from typing import Optional
 from passlib.context import CryptContext
 from jose import JWTError, jwt
 
 # --- Configuration ---
-# These should be in a .env file in a real app
-SECRET_KEY = "REDACTED" # A secret key to sign the tokens
+# Loaded from backend/.env (app.blockchain calls load_dotenv before this module is used)
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
+
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+if not SECRET_KEY or len(SECRET_KEY) < 32:
+    raise ValueError("JWT_SECRET_KEY must be set in backend/.env (at least 32 characters).")
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
 
 # Password hashing context
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")

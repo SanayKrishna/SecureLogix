@@ -1,6 +1,11 @@
 # backend/seed_db.py (API-Aware Version)
 
+import os
+
 import requests
+from dotenv import load_dotenv
+
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 import random
 import time
 from datetime import datetime, timezone, timedelta
@@ -11,12 +16,15 @@ API_BASE_URL = "http://127.0.0.1:8000"
 NUMBER_OF_LOGS_TO_CREATE = 50 # Let's start with a smaller number for API calls
 
 # --- Credentials for Authentication ---
-# These must match a user you have registered in the application
-LOGGING_USER_USERNAME = "mochi" # Change this to your registered username
-LOGGING_USER_PASSWORD = "REDACTED" # Change this to your user's password
+# An admin account registered in the app
+LOGGING_USER_USERNAME = os.getenv("SEED_USERNAME")
+LOGGING_USER_PASSWORD = os.getenv("SEED_PASSWORD")
 
-# This must match the API_KEY in your blockchain.py
-API_KEY = "REDACTED"
+# Same value as LOG_API_KEY used by the backend
+API_KEY = os.getenv("LOG_API_KEY")
+
+if not all([LOGGING_USER_USERNAME, LOGGING_USER_PASSWORD, API_KEY]):
+    raise SystemExit("Set SEED_USERNAME, SEED_PASSWORD and LOG_API_KEY in backend/.env (the user must be an admin).")
 
 # --- Sample Data (same as before) ---
 EVENT_TYPES = ["User Login", "File Access", "Login Failed", "Permission Change"]

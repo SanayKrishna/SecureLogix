@@ -13,10 +13,12 @@ load_dotenv(dotenv_path=dotenv_path)
 
 
 # --- 1. Configuration ---
-GANACHE_URL = "http://127.0.0.1:7545"
+GANACHE_URL = os.getenv("GANACHE_URL", "http://127.0.0.1:7545")
 
-# This is our secret API key for authorizing client applications.
-API_KEY = "REDACTED"
+# Shared secret that log-writing clients send in the X-API-Key header
+API_KEY = os.getenv("LOG_API_KEY")
+if not API_KEY:
+    raise ValueError("LOG_API_KEY must be set in backend/.env.")
 
 # --- Securely load the private key from the environment ---
 # os.getenv() reads the variable we defined in our .env file.

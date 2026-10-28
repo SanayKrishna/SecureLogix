@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import desc
 from typing import List
 import hashlib
+import hmac
 import json
 from datetime import timedelta, datetime
 import pytz
@@ -53,7 +54,7 @@ def get_db():
         db.close()
 
 async def get_api_key(x_api_key: str = Header(None)):
-    if not x_api_key or x_api_key != API_KEY:
+    if not x_api_key or not hmac.compare_digest(x_api_key, API_KEY):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or missing API Key in 'x-api-key' header",
