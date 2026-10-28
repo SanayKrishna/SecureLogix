@@ -56,6 +56,8 @@ npm install
 npm run dev
 ```
 
+Copy `frontend/.env.example` to `frontend/.env` and set `VITE_LOG_API_KEY` to the same value as `LOG_API_KEY`, so the admin-only create-log form can write logs.
+
 Open http://localhost:5173, register, log in, and use the verify button on any row.
 
 ## API

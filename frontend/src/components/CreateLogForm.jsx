@@ -32,7 +32,7 @@ const CreateLogForm = ({ onLogCreated }) => {
     }
 
     try {
-      const apiKey = 'REDACTED';
+      const apiKey = import.meta.env.VITE_LOG_API_KEY; // set in frontend/.env, same value as LOG_API_KEY
       await axios.post('http://127.0.0.1:8000/logs/', {
         event_type: eventType,
         description: description,
