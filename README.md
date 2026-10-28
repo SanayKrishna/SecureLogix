@@ -1,73 +1,80 @@
-#  SecureLogix
+# SecureLogix
 
-SecureLogix is a blockchain-anchored logging dashboard designed to provide **tamper-evident logs**, anomaly detection, and real-time verification of critical system events. It ensures the integrity of logs while providing a **user-friendly interface** for monitoring and management.
+A log dashboard that makes tampering detectable. Every log entry is stored in PostgreSQL, and a SHA-256 hash of it is written to an Ethereum smart contract on a local Ganache chain. To verify an entry, the backend recomputes the hash from the database row and compares it with the one on chain. If someone edits the row afterwards, the two no longer match.
 
- Features:
--  Blockchain-anchored logs for tamper-proof record-keeping
--  Real-time verification of log entries
--  Highlights suspicious logs
--  Highlights tampered logs
--  Pagination and easy navigation for large datasets
--  Light and dark theme support
+New logs also run through three simple anomaly rules, and anything they flag shows up as suspicious in the dashboard.
 
- Tech Stack:
-- Frontend: React, Vite, CSS
-- Backend: FastAPI, Python
-- Database: PostgreSQL
-- Blockchain Integration: Ethereum Smart Contracts
-- Authentication: JWT
+## How it works
 
- Installation & Setup:
+**Writing a log.** `POST /logs/` needs both an admin JWT and an `X-API-Key` header. The backend saves the row, builds a canonical JSON string from its id, timestamp, event type, description and IP, hashes it with SHA-256, and calls `addLogHash` on the `SecurityLog` contract. The transaction hash is stored on the row.
+
+**Verifying a log.** `GET /logs/{id}/verify` rebuilds the same JSON string from the current row, hashes it again, fetches the original transaction from the chain, decodes the hash that was sent with it, and returns both hashes and whether they match.
+
+**Anomaly rules** (checked on every new log, in `app/main.py`):
+
+| Rule | Fires when |
+| --- | --- |
+| Impossible travel | the same login description appears from a different IP within 5 minutes |
+| After-hours login | a login happens between 22:00 and 06:00 IST |
+| Failed logins before success | a successful login follows 3 or more failed logins from the same IP within 15 minutes |
+
+**Users and roles.** Registration, login via OAuth2 password flow, JWT (HS256) access tokens with roles, and a profile page. Only admins can write logs; any logged-in user can read and verify them.
+
+## Stack
+
+- Backend: FastAPI, SQLAlchemy, PostgreSQL, web3.py, python-jose, passlib
+- Chain: Solidity contract (`contracts/SecurityLog.sol`) on Ganache
+- Frontend: React with Vite, plain CSS, light and dark themes
+
+## Run it locally
+
+You need Python 3.11+, Node 18+, PostgreSQL and Ganache (desktop or CLI on port 7545).
+
+**1. Database.** Create a database called `logdb`. The connection string is set in `backend/app/database.py`; change the user and password there to match your Postgres install.
+
+**2. Chain.** Start Ganache on `http://127.0.0.1:7545` and put one of its account private keys in `backend/.env` as `GANACHE_PRIVATE_KEY`. On first start the backend deploys the contract from `contracts/abi.json` and `bytecode.json` and saves the address to `contract_address.txt`.
+
+**3. Backend.**
 
 ```bash
-# Clone the repository
-git clone https://github.com/SanayKrishna/SecureLogix.git
-
-# Navigate into the project
-cd SecureLogix
-
-# Setup backend
 cd backend
-
-# Create virtual environment (optional)
 python -m venv venv
-
-# Activate environment
-# Windows
-venv\Scripts\activate
-# Linux / Mac
-source venv/bin/activate
-
-# Install backend dependencies
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Setup PostgreSQL and configure .env
-
-# Run backend
 uvicorn app.main:app --reload
+```
 
-# Setup frontend
-cd ../frontend
+The API runs on http://127.0.0.1:8000, with interactive docs at `/docs`.
+
+**4. Sample data (optional).** With the backend running, `python seed_db.py` logs in through the API and creates 50 sample logs, so they all get anchored the normal way.
+
+**5. Frontend.**
+
+```bash
+cd frontend
 npm install
 npm run dev
+```
 
- Usage:
+Open http://localhost:5173, register, log in, and use the verify button on any row.
 
-Open the frontend in your browser
+## API
 
-Login with your credentials
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| POST | `/users/register` | none | create an account |
+| GET | `/users/check-username/{username}` | none | username availability |
+| POST | `/token` | none | log in, returns a JWT |
+| GET, PUT | `/users/me` | JWT | read or update your profile |
+| POST | `/logs/` | admin JWT + API key | create and anchor a log |
+| GET | `/logs/` | JWT | list logs, newest first |
+| GET | `/logs/{id}/verify` | JWT | recompute and compare the hash |
 
-View logs, verify suspicious entries, and monitor tamper alerts
+## Limitations
 
-Use pagination controls
+This is a local demo, and a few shortcuts would have to change before it went anywhere near production:
 
-Switch themes with the toggle
-
-
- Contribution:
-git checkout -b feature/my-feature
-git commit -m "Add my feature"
-git push origin feature/my-feature
-
- License:
-This project is licensed under the MIT License.
+- The JWT signing key, the API key and the database password are hardcoded in `app/security.py`, `app/blockchain.py` and `app/database.py`. They should come from environment variables.
+- Ganache is a throwaway local chain. Anchoring only means something on a chain the log writer cannot rewrite.
+- The anomaly rules are simple heuristics with fixed thresholds, and only the first rule that fires is recorded.
+- `backend/requirements.txt` is a full environment freeze (UTF-16 encoded) and includes many packages the app does not use.
